@@ -72,6 +72,7 @@ h3 { color: var(--ink); margin: 0; }
 .shots img { display: block; min-width: 0; max-width: 100%; border: 1px solid var(--ink); height: auto; }
 .shots img:first-child { flex: 3.2; }
 .shots img:nth-child(2) { flex: 1; }
+.shots.even img { flex: 1; }
 .shot-noise { margin: 0 0 14px; border: 1px solid var(--rule); padding: 10px; color: var(--faint); font-size: 11px; line-height: 1.25; overflow: hidden; user-select: none; }
 .stack { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .stack li { border: 1px solid var(--rule); padding: 0 8px; font-size: 13px; color: var(--muted); }
@@ -89,6 +90,7 @@ footer a { color: var(--muted); }
   .shots { flex-direction: column; }
   .shots img { flex: none !important; width: 100%; }
   .shots img:nth-child(2) { width: 60%; align-self: center; }
+  .shots.even img:nth-child(2) { width: 100%; }
   nav { gap: 12px; }
   .hero { padding: 40px 0 28px; }
 }

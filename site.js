@@ -43,7 +43,7 @@ function section(id, title, body) {
 
 function projectHtml(project, index) {
   const pictures = project.images.length
-    ? `<div class="shots">${project.images.map(([file, alt]) => `<img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`).join("")}</div>`
+    ? `<div class="shots${project.even ? " even" : ""}">${project.images.map(([file, alt]) => `<img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`).join("")}</div>`
     : `<pre class="shot-noise" aria-hidden="true">${noise(64, 6)}</pre>`;
   return `
     <article class="project">
