@@ -46,13 +46,27 @@ function projectHtml(project, index) {
     ? `<div class="shots${project.even ? " even" : ""}">${project.images.map(([file, alt]) => `<img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`).join("")}</div>`
     : `<pre class="shot-noise" aria-hidden="true">${noise(64, 6)}</pre>`;
   return `
-    <article class="project">
-      <header><span class="number">${String(index + 1).padStart(2, "0")}</span><h3>${esc(project.name)}</h3><p class="tagline">${esc(project.tagline)}</p></header>
-      ${pictures}
-      <p>${esc(project.about)}</p>
-      <ul class="stack">${project.stack.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <p class="links">${project.links.map(link).join(" · ")}</p>
-    </article>`;
+    <details class="project"${index === 0 ? " open" : ""}>
+      <summary><span class="number">${String(index + 1).padStart(2, "0")}</span><h3>${esc(project.name)}</h3><span class="tagline">${esc(project.tagline)}</span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="project-body">
+        ${pictures}
+        <p>${esc(project.about)}</p>
+        <ul class="stack">${project.stack.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+        <p class="links">${project.links.map(link).join(" · ")}</p>
+      </div>
+    </details>`;
+}
+
+// The uses page: the same look, drawn from content.uses.
+function renderUses() {
+  const groups = content.uses.map(({ group, items }) => section(group.replace(/\W+/g, "-"), group, `<ul class="uses">${items.map(([what, which, note]) => `<li><span class="what">${esc(what)}</span><span class="which">${esc(which)}${note ? ` <span class="muted">· ${esc(note)}</span>` : ""}</span></li>`).join("")}</ul>`)).join("");
+  document.querySelector("main").innerHTML = `
+    <section class="hero">
+      <h1>uses<span class="cursor" aria-hidden="true">_</span></h1>
+      <p class="intro">what i use day to day: the laptop, the code, the audio, and the apps i made for myself.</p>
+    </section>
+    ${groups}`;
+  document.querySelector(".year").textContent = new Date().getFullYear();
 }
 
 function render() {
@@ -67,6 +81,7 @@ function render() {
       <h1>${esc(c.name)}<span class="cursor" aria-hidden="true">_</span></h1>
       <p class="intro">${esc(c.intro)}</p>
       ${links ? `<p class="links">${links}</p>` : ""}
+      <div class="commits" hidden></div>
     </section>
     ${section("now", "now", now && `<ul class="now">${now}</ul>`)}
     ${section("projects", "projects", c.projects.map(projectHtml).join(""))}
@@ -74,6 +89,78 @@ function render() {
     ${section("skills", "skills", skills && `<div class="skills">${skills}</div>`)}
     ${section("contact", "say hi", links && `<p class="links">${links}</p>`)}`;
   document.querySelector(".year").textContent = new Date().getFullYear();
+}
+
+// The commit graph: a year of GitHub contributions in ASCII, one glyph a
+// day, denser for busier days and the busiest in the accent. Weeks are
+// columns (two characters each), Sunday to Saturday down. contributions.js
+// is refreshed daily by .github/workflows/contributions.yml; if it's
+// missing the graph stays hidden.
+const LEVELS = [":", "+", "*", "#", "@"];
+const DAY = 86400000;
+
+function commitLevel(count, cuts) {
+  return count === 0 ? -1 : cuts.filter((cut) => count > cut).length;
+}
+
+function glyph(level, title) {
+  return level < 0
+    ? `<span class="z" title="${esc(title)}">.</span>`
+    : `<span class="c${level}" title="${esc(title)}">${LEVELS[level]}</span>`;
+}
+
+async function drawCommits() {
+  const box = document.querySelector(".commits");
+  if (!box) return;
+  let data;
+  try {
+    ({ contributions: data } = await import("./contributions.js"));
+  } catch {
+    return;
+  }
+  const start = Date.parse(`${data.start}T00:00:00Z`);
+  const day = (index) => new Date(start + index * DAY);
+  const label = (date) => date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).toLowerCase();
+  // Levels split the busy days into fifths, so a few huge days don't flatten the rest.
+  const busy = data.counts.filter((count) => count > 0).sort((a, b) => a - b);
+  const cuts = [0.2, 0.45, 0.7, 0.9].map((share) => busy[Math.floor(share * (busy.length - 1))] ?? 0);
+  const weeks = Math.ceil(data.counts.length / 7);
+
+  // Month names over the week holding the 1st, when there's room.
+  const months = Array(weeks * 2).fill(" ");
+  let free = 0;
+  for (let week = 0; week < weeks; week++) {
+    const first = day(week * 7);
+    const name = first.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }).toLowerCase().slice(0, 3);
+    if (first.getUTCDate() <= 7 && week * 2 >= free && week * 2 + 3 <= months.length) {
+      [...name].forEach((char, offset) => { months[week * 2 + offset] = char; });
+      free = week * 2 + 4;
+    }
+  }
+  const rows = [0, 1, 2, 3, 4, 5, 6].map((weekday) => {
+    let row = "";
+    for (let week = 0; week < weeks; week++) {
+      const index = week * 7 + weekday;
+      if (index >= data.counts.length) break;
+      const count = data.counts[index];
+      row += glyph(commitLevel(count, cuts), `${count} contribution${count === 1 ? "" : "s"} on ${label(day(index))}`) + " ";
+    }
+    return row;
+  });
+  const names = ["", "mon", "", "wed", "", "fri", ""];
+  const legend = LEVELS.map((_, level) => glyph(level, "")).join(" ");
+  box.innerHTML = `
+    <p class="commits-head">${esc(data.total.toLocaleString("en-GB"))} contributions in the last year</p>
+    <div class="commit-graph">
+      <pre class="days" aria-hidden="true">\n${names.join("\n")}</pre>
+      <pre class="weeks" aria-hidden="true">${months.join("")}\n${rows.join("\n")}</pre>
+    </div>
+    <p class="commits-key" aria-hidden="true">less ${glyph(-1, "")} ${legend} more</p>`;
+  box.setAttribute("aria-label", `${data.total} GitHub contributions in the last year`);
+  box.hidden = false;
+  // On a narrow screen, start at the latest weeks.
+  const graph = box.querySelector(".commit-graph");
+  graph.scrollLeft = graph.scrollWidth;
 }
 
 function fillNoise() {
@@ -91,7 +178,11 @@ document.querySelector(".theme").addEventListener("click", () => {
   }
   applyTheme(next);
 });
-render();
+if (document.body.dataset.page === "uses") renderUses();
+else render();
+// Projects are drop-downs (the first starts open); a printout shows them all.
+addEventListener("beforeprint", () => document.querySelectorAll("details.project").forEach((project) => { project.open = true; }));
 fillNoise();
+drawCommits();
 // The noise twinkles now and then, unless motion is turned down.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(fillNoise, 2400);

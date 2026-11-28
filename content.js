@@ -6,11 +6,11 @@
 export const content = {
   name: "kayla mcdade",
   // A line or two under your name.
-  intro: "hii, i'm kayla :3 software engineering student in glasgow, software engineer at JPMorgan Chase, and builder of small apps i actually use every day.",
+  intro: "hii, i'm kayla ^^ software engineer at JPMorgan Chase and software engineering student at strathclyde, based in glasgow. outside work i build small apps i use every day.",
 
   // Where you are now: [{what, where, when, note}]
   now: [
-    { what: "software engineer industrial placement intern", where: "JPMorgan Chase & Co. · asset & wealth management, glasgow", when: "2026 –", note: "" },
+    { what: "software engineer industrial placement intern", where: "JPMorgan Chase & Co. · AWM, glasgow", when: "2026 –", note: "" },
     { what: "BSc software engineering", where: "University of Strathclyde", when: "graduating 2028", note: "" },
   ],
 
@@ -79,6 +79,29 @@ export const content = {
     web: ["HTML", "CSS", "react", "PWAs", "supabase"],
     "how i work": ["git", "testing", "debugging", "documentation"],
   },
+
+  // The uses page (uses.html): what i use day to day, in groups.
+  // Each item is [what, which, note]; the note can be "".
+  uses: [
+    { group: "computer", items: [
+      ["laptop", "asus vivobook s 16", ""],
+      ["os", "ubuntu 24", "with GNOME"],
+    ] },
+    { group: "code", items: [
+      ["editor", "vs code", "and nano for quick edits"],
+      ["shell", "zsh", ""],
+      ["backend", "supabase", "behind t1ld3 and f1nanc3"],
+    ] },
+    { group: "audio", items: [
+      ["earphones", "truthear x crinacle zero:2", "straight into my phone"],
+      ["music", "spotify", "on lossless"],
+    ] },
+    { group: "my own apps", items: [
+      ["desktop", "t1ld3", "my hub, opened with a keyboard shortcut"],
+      ["phone", "t1ld3 and f1nanc3", "as home-screen apps on my iPhone"],
+      ["desk", "d4sh", "on an amazon fire 7 in kiosk mode"],
+    ] },
+  ],
 
   // Contact and links: [label, url]. e.g. ["linkedin", "https://www.linkedin.com/in/..."],
   // ["email", "mailto:you@example.com"]. Shown in the header and at the bottom.
