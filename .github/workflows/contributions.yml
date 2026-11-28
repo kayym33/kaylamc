@@ -1,0 +1,31 @@
+# Once a day, saves the GitHub contribution counts for the commit graph on
+# the home page (contributions.js), and commits them if they changed.
+name: commit graph
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' \
+            -f login="${{ github.repository_owner }}" | node tools/contributions.mjs > contributions.js
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet contributions.js; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contributions.js
+          git commit -m "Update the commit graph"
+          git push
