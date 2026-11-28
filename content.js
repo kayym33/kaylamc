@@ -6,11 +6,11 @@
 export const content = {
   name: "kayla mcdade",
   // A line or two under your name.
-  intro: "hii, i'm kayla :3 software engineering student, industrial placement intern, and builder of small apps i actually use every day.",
+  intro: "hii, i'm kayla :3 software engineering student in glasgow, software engineer at JPMorgan Chase, and builder of small apps i actually use every day.",
 
   // Where you are now: [{what, where, when, note}]
   now: [
-    { what: "software engineer industrial placement intern", where: "JPMorgan Chase & Co.", when: "2026 –", note: "" },
+    { what: "software engineer industrial placement intern", where: "JPMorgan Chase & Co. · asset & wealth management, glasgow", when: "2026 –", note: "" },
     { what: "BSc software engineering", where: "University of Strathclyde", when: "graduating 2028", note: "" },
   ],
 
@@ -66,7 +66,12 @@ export const content = {
   // Anything else worth showing: certificates, hackathons, awards, hobbies.
   // [{title, detail, link}], e.g.
   // { title: "JPMC software engineering job simulation", detail: "Forage, 2025", link: "https://..." },
-  more: [],
+  more: [
+    { title: "pride business resource group", detail: "committee member at JPMorgan Chase", link: "" },
+    { title: "JPMorgan Chase software engineering job simulation", detail: "Forage", link: "" },
+    { title: "cooking", detail: "hence the cookbook in t1ld3", link: "" },
+    { title: "music", detail: "especially squeezing out the best audio quality i can", link: "" },
+  ],
 
   // Skills, grouped: {group: [items]}
   skills: {
@@ -77,7 +82,7 @@ export const content = {
 
   // Contact and links: [label, url]. e.g. ["linkedin", "https://www.linkedin.com/in/..."],
   // ["email", "mailto:you@example.com"]. Shown in the header and at the bottom.
-  links: [["github", "https://github.com/kayym33"]],
+  links: [["github", "https://github.com/kayym33"], ["email", "mailto:km@kaylamc.uk"]],
 
   // A CV to download: a file in this folder, e.g. "kayla-mcdade-cv.pdf". "" hides it.
   cv: "",
