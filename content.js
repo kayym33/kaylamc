@@ -32,7 +32,7 @@ export const content = {
     {
       name: "d4sh",
       tagline: "t1ld3 on a little screen on my wall",
-      about: "a dashboard for a cheap 7-inch tablet in kiosk mode: the time, the weather, what's playing and today's plans at a glance, with swipeable pages for music, weather, to-dos, habits, the calendar and the cookbook (with big timers in cooking mode). after a minute untouched it fades to a calm clock. it shares t1ld3's account, so ticking off a habit at the desk shows up everywhere.",
+      about: "a dashboard for a cheap 7-inch tablet in kiosk mode: the time, the weather, what's playing and today's plans at a glance, with swipeable pages for music, weather, to-dos, habits, the calendar and the cookbook (with big timers in cooking mode). after a minute untouched it fades to a calm clock. it shares t1ld3's account, so ticking off a habit on the wall shows up everywhere.",
       stack: ["javascript", "spotify API", "open-meteo", "supabase", "kiosk tablet"],
       // even: the shots share the width (both landscape).
       even: true,
@@ -106,7 +106,7 @@ export const content = {
     { group: "my own apps", items: [
       ["desktop", "t1ld3", "my hub, opened with a keyboard shortcut"],
       ["phone", "t1ld3 and f1nanc3", "as home-screen apps on my iPhone"],
-      ["desk", "d4sh", "on an amazon fire 7 in kiosk mode"],
+      ["wall", "d4sh", "on an amazon fire 7 in kiosk mode"],
     ] },
   ],
 
