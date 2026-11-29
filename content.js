@@ -31,7 +31,7 @@ export const content = {
     },
     {
       name: "d4sh",
-      tagline: "t1ld3 on a little screen on my desk",
+      tagline: "t1ld3 on a little screen on my wall",
       about: "a dashboard for a cheap 7-inch tablet in kiosk mode: the time, the weather, what's playing and today's plans at a glance, with swipeable pages for music, weather, to-dos, habits, the calendar and the cookbook (with big timers in cooking mode). after a minute untouched it fades to a calm clock. it shares t1ld3's account, so ticking off a habit at the desk shows up everywhere.",
       stack: ["javascript", "spotify API", "open-meteo", "supabase", "kiosk tablet"],
       // even: the shots share the width (both landscape).
@@ -39,6 +39,13 @@ export const content = {
       images: [
         ["d4sh-home.jpg", "d4sh's home page in the day: a big clock, weather, now playing and today's plans"],
         ["d4sh-music.jpg", "d4sh's music page at night, with the album art drawn in ASCII"],
+      ],
+      // Real photos, shown as a 2x2 grid under the screenshots.
+      photos: [
+        ["d4sh-wall-home.jpg", "the tablet on a wall at night, showing d4sh's home page"],
+        ["d4sh-wall-music.jpg", "d4sh on the wall playing a song, the album art drawn in blue ASCII"],
+        ["d4sh-wall-weather.jpg", "d4sh's weather page on the wall: hourly and daily forecasts"],
+        ["d4sh-wall-calm.jpg", "d4sh in calm mode on the wall: just the time, the weather and the song"],
       ],
       links: [["open it", "https://t1ld3.kaylamc.uk/d4sh"], ["code", "https://github.com/kayym33/resonance/tree/main/phone/d4sh"]],
     },

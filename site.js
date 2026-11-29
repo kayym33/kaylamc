@@ -45,11 +45,15 @@ function projectHtml(project, index) {
   const pictures = project.images.length
     ? `<div class="shots${project.even ? " even" : ""}">${project.images.map(([file, alt]) => `<img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`).join("")}</div>`
     : `<pre class="shot-noise" aria-hidden="true">${noise(64, 6)}</pre>`;
+  const photos = project.photos?.length
+    ? `<div class="photos">${project.photos.map(([file, alt]) => `<img src="images/${esc(file)}" alt="${esc(alt)}" loading="lazy">`).join("")}</div>`
+    : "";
   return `
     <details class="project"${index === 0 ? " open" : ""}>
       <summary><span class="number">${String(index + 1).padStart(2, "0")}</span><h3>${esc(project.name)}</h3><span class="tagline">${esc(project.tagline)}</span><span class="toggle" aria-hidden="true"></span></summary>
       <div class="project-body">
         ${pictures}
+        ${photos}
         <p>${esc(project.about)}</p>
         <ul class="stack">${project.stack.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
         <p class="links">${project.links.map(link).join(" · ")}</p>
